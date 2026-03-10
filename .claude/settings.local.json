@@ -66,7 +66,9 @@
       "Bash(WHERE principal = 'APEX_AI' OR host = 'api.anthropic.com')",
       "Bash(__NEW_LINE_042c86c42c496a1b__ SQL)",
       "Bash(python -c \":*)",
-      "Bash(docker history oracle26ai-apex:latest --no-trunc)"
+      "Bash(docker history oracle26ai-apex:latest --no-trunc)",
+      "Bash(gh repo create OracleApexAgent --public --source=. --push)",
+      "Bash(docker ps -a --filter \"name=oracle26ai-apex\" --format \"{{.ID}} {{.Names}} {{.Status}}\")"
     ]
   }
 }
