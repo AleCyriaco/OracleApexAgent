@@ -1,0 +1,27 @@
+services:
+  oracle26ai-apex:
+    image: oracle26ai-apex:latest
+    container_name: oracle26ai-apex
+    ports:
+      - "1521:1521"
+      - "8080:8080"
+    environment:
+      - ORACLE_SID=FREE
+      - ORACLE_PWD=${ORACLE_PWD:-}
+      - ORACLE_PDB=${ORACLE_PDB:-}
+      - ENABLE_ARCHIVELOG=true
+      - ENABLE_FORCE_LOGGING=true
+      - AUTO_MEM_CALCULATION=false
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+    restart: unless-stopped
+    shm_size: "1g"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "$ORACLE_BASE/checkDBStatus.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 300s
+
+volumes:
+  oracle-data:

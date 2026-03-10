@@ -1,0 +1,9 @@
+*.tar.gz
+*.zip
+*.rpm
+*.dmp
+.env
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
