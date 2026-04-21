@@ -1,0 +1,18 @@
+# Force LF for shell scripts and Docker files (required for Linux containers)
+*.sh text eol=lf
+Dockerfile text eol=lf
+docker-entrypoint.sh text eol=lf
+.env.example text eol=lf
+
+# SQL files — LF
+*.sql text eol=lf
+*.pks text eol=lf
+*.pkb text eol=lf
+
+# Markdown
+*.md text eol=lf
+
+# Binary files
+*.tar.gz binary
+*.zip binary
+*.exe binary

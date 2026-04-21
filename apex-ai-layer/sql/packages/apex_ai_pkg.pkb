@@ -98,14 +98,28 @@ AS
     APEX_WEB_SERVICE.G_REQUEST_HEADERS(3).name  := 'content-type';
     APEX_WEB_SERVICE.G_REQUEST_HEADERS(3).value := 'application/json';
 
-    -- Make HTTP call using APEX_WEB_SERVICE (with Oracle Wallet for HTTPS)
-    l_response := APEX_WEB_SERVICE.MAKE_REST_REQUEST(
-      p_url         => l_api_url,
-      p_http_method => 'POST',
-      p_body        => l_request,
-      p_wallet_path => 'file:/opt/oracle/wallet',
-      p_wallet_pwd  => 'WalletPass123'
-    );
+    -- Make HTTP call using APEX_WEB_SERVICE
+    -- Wallet path/pwd read from config (NULL = use OS trust store on Oracle 23ai)
+    DECLARE
+      l_wallet_path VARCHAR2(500) := get_config('WALLET_PATH');
+      l_wallet_pwd  VARCHAR2(500) := get_config('WALLET_PWD');
+    BEGIN
+      IF l_wallet_path IS NOT NULL THEN
+        l_response := APEX_WEB_SERVICE.MAKE_REST_REQUEST(
+          p_url         => l_api_url,
+          p_http_method => 'POST',
+          p_body        => l_request,
+          p_wallet_path => l_wallet_path,
+          p_wallet_pwd  => l_wallet_pwd
+        );
+      ELSE
+        l_response := APEX_WEB_SERVICE.MAKE_REST_REQUEST(
+          p_url         => l_api_url,
+          p_http_method => 'POST',
+          p_body        => l_request
+        );
+      END IF;
+    END;
 
     RETURN l_response;
 
